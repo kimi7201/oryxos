@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 420" width="1020" height="420"
+     font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1020" height="420" fill="#ffffff"/>
+
+  <text x="20" y="34" font-size="18" font-weight="700" fill="#0f172a">核心阶段实施路线：按依赖推进的 5 个 User Story</text>
+  <text x="20" y="60" font-size="11.5" fill="#64748b">按依赖顺序拆，不按重要性拆 —— US-5 排在最后是因为它依赖前四个能力收口，不是不重要。</text>
+
+  <!-- 并行分组框 -->
+  <rect x="512" y="76" width="200" height="230" rx="12" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="612" y="300" text-anchor="middle" font-size="10.5" font-weight="600" fill="#16a34a">US-3 ∥ US-4 可并行</text>
+
+  <!-- US-1 -->
+  <rect x="30" y="122" width="170" height="84" rx="10" fill="#eef4ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="115" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">US-1 · 对接 LLM</text>
+  <text x="115" y="166" text-anchor="middle" font-size="10.5" fill="#334155">9 模块骨架 · Provider 抽象</text>
+  <text x="115" y="182" text-anchor="middle" font-size="10.5" fill="#334155">显式 name → ChatModel</text>
+  <text x="115" y="198" text-anchor="middle" font-size="10" fill="#64748b">基础，无依赖</text>
+
+  <!-- US-2 -->
+  <rect x="270" y="122" width="170" height="84" rx="10" fill="#fff4e8" stroke="#ea580c" stroke-width="2"/>
+  <text x="355" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">US-2 · ReAct 循环</text>
+  <text x="355" y="166" text-anchor="middle" font-size="10.5" fill="#334155">Agent 核心引擎 · CLI</text>
+  <text x="355" y="182" text-anchor="middle" font-size="10.5" fill="#334155">HTTP Tool · Session 内存版</text>
+  <text x="355" y="198" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">Demo 一：查天气穿衣</text>
+
+  <!-- US-3 -->
+  <rect x="522" y="86" width="180" height="76" rx="10" fill="#eefaf1" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="612" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">US-3 · Memory</text>
+  <text x="612" y="130" text-anchor="middle" font-size="10.5" fill="#334155">MemoryService 门面 · MEMORY.md</text>
+  <text x="612" y="146" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">Demo 二：跨对话记偏好</text>
+
+  <!-- US-4 -->
+  <rect x="522" y="218" width="180" height="76" rx="10" fill="#eefaf1" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="612" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">US-4 · Plugin Tool</text>
+  <text x="612" y="262" text-anchor="middle" font-size="10.5" fill="#334155">三档接入 · MCP Client · Sandbox</text>
+  <text x="612" y="278" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">Demo 三：零代码 PR digest</text>
+
+  <!-- US-5 -->
+  <rect x="790" y="122" width="190" height="84" rx="10" fill="#f4f0fb" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="885" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">US-5 · Web Service</text>
+  <text x="885" y="166" text-anchor="middle" font-size="10.5" fill="#334155">10 端点 · SQLite 持久化 · 审计落库</text>
+  <text x="885" y="182" text-anchor="middle" font-size="10.5" fill="#334155">CLI 12 命令 · 工程化收口</text>
+  <text x="885" y="198" text-anchor="middle" font-size="10" font-weight="600" fill="#6d28d9">Demo 四+五：同步调用 · 多端点联动</text>
+
+  <!-- 依赖箭头 -->
+  <path d="M200,164 H264" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+  <path d="M440,140 H476 V124 H516" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+  <path d="M440,188 H476 V256 H516" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+  <path d="M702,124 H746 V150 H784" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+  <path d="M702,256 H746 V178 H784" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr3)"/>
+
+  <!-- 4 周节奏 -->
+  <text x="20" y="340" font-size="12" font-weight="700" fill="#0f172a">4 周节奏（每周 3 小时）</text>
+  <g>
+    <rect x="150" y="326" width="200" height="44" rx="8" fill="#fff4e8" stroke="#f0a35e"/>
+    <text x="250" y="344" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c2d12">第 1 周</text>
+    <text x="250" y="360" text-anchor="middle" font-size="10" fill="#475569">对接 LLM + ReAct（US-1/2）</text>
+
+    <rect x="362" y="326" width="200" height="44" rx="8" fill="#eefaf1" stroke="#7ccf97"/>
+    <text x="462" y="344" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">第 2 周</text>
+    <text x="462" y="360" text-anchor="middle" font-size="10" fill="#475569">Memory + Tool（US-3 ∥ US-4）</text>
+
+    <rect x="574" y="326" width="200" height="44" rx="8" fill="#f4f0fb" stroke="#b79fe0"/>
+    <text x="674" y="344" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">第 3 周</text>
+    <text x="674" y="360" text-anchor="middle" font-size="10" fill="#475569">Web Service（US-5）</text>
+
+    <rect x="786" y="326" width="200" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="886" y="344" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">第 4 周</text>
+    <text x="886" y="360" text-anchor="middle" font-size="10" fill="#475569">多 Agent 演示 + 工程化收尾</text>
+  </g>
+
+  <text x="20" y="404" font-size="11" fill="#64748b">每个 user story 完成后跑 /speckit.analyze 防漂移，并有可演示 demo（对应需求文档第 13 章 5 个验收 demo）。详见 doc/AI编程指南.md 与 doc/技术方案.md 第 12 章。</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020" height="560"
+     font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arr2Green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1020" height="560" fill="#ffffff"/>
+
+  <text x="20" y="34" font-size="18" font-weight="700" fill="#0f172a">ReAct 循环：一条消息的完整旅程</text>
+  <text x="1000" y="32" text-anchor="end" font-size="12" fill="#64748b">Reason + Act · 自实现，不依赖 Spring AI Agent 抽象</text>
+
+  <!-- ===== 第一行 ===== -->
+  <rect x="20" y="132" width="110" height="48" rx="24" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="75" y="161" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">用户消息</text>
+
+  <rect x="160" y="132" width="130" height="48" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="225" y="152" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">追加对话历史</text>
+  <text x="225" y="168" text-anchor="middle" font-size="10" fill="#64748b">Session messages</text>
+
+  <rect x="320" y="104" width="180" height="104" rx="8" fill="#fff4e8" stroke="#ea580c" stroke-width="2"/>
+  <text x="410" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">PromptBuilder 组装</text>
+  <text x="334" y="144" font-size="10.5" fill="#334155">① system + Bootstrap + Skill</text>
+  <text x="334" y="160" font-size="10.5" fill="#334155">② Memory（会话 + 长期）</text>
+  <text x="334" y="176" font-size="10.5" fill="#334155">③ 对话历史（按轮数截断）</text>
+  <text x="334" y="192" font-size="10.5" fill="#334155">④ 可用 Tool 列表</text>
+
+  <rect x="530" y="132" width="140" height="48" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="600" y="152" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">ProviderService</text>
+  <text x="600" y="168" text-anchor="middle" font-size="10" fill="#64748b">调 LLM API（协议转换）</text>
+
+  <path d="M695,156 L760,116 L825,156 L760,196 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="760" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#713f12">有 Tool 调用？</text>
+
+  <!-- 第一行箭头 -->
+  <path d="M130,156 H154" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+  <path d="M290,156 H314" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+  <path d="M500,156 H524" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+  <path d="M670,156 H689" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+
+  <!-- ===== 否：最终响应 ===== -->
+  <path d="M825,156 H854" stroke="#16a34a" stroke-width="1.5" fill="none" marker-end="url(#arr2Green)"/>
+  <text x="840" y="146" text-anchor="middle" font-size="10.5" fill="#16a34a">否</text>
+  <rect x="860" y="132" width="140" height="48" rx="8" fill="#eefaf1" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="930" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">最终响应</text>
+  <text x="930" y="168" text-anchor="middle" font-size="10" fill="#475569">循环结束，返回用户</text>
+
+  <!-- ===== 是：第二行 ===== -->
+  <path d="M760,196 V246" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+  <text x="770" y="226" font-size="10.5" fill="#b45309">是 · 执行工具</text>
+
+  <rect x="690" y="252" width="150" height="64" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="765" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#7f1d1d">SandboxChecker</text>
+  <text x="765" y="292" text-anchor="middle" font-size="10" fill="#475569">路径 / 命令 / 域名白名单</text>
+  <text x="765" y="306" text-anchor="middle" font-size="10" fill="#475569">违规即拒绝执行</text>
+
+  <rect x="510" y="252" width="150" height="64" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="585" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">ToolExecutor 执行</text>
+  <text x="585" y="292" text-anchor="middle" font-size="10" fill="#64748b">内置进程内调用</text>
+  <text x="585" y="306" text-anchor="middle" font-size="10" fill="#64748b">MCP 经协议转发</text>
+
+  <rect x="330" y="252" width="150" height="64" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="405" y="272" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">结果回填</text>
+  <text x="405" y="290" text-anchor="middle" font-size="10" fill="#64748b">tool 消息追加历史</text>
+  <text x="405" y="304" text-anchor="middle" font-size="10" fill="#64748b">写 tool_invocations</text>
+
+  <path d="M690,284 H666" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+  <path d="M510,284 H486" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+
+  <!-- 循环回边 -->
+  <path d="M405,252 V214" stroke="#ea580c" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+  <text x="397" y="230" text-anchor="end" font-size="10.5" font-weight="600" fill="#ea580c">继续下一轮</text>
+  <text x="397" y="244" text-anchor="end" font-size="10" fill="#9a3412">≤ MAX_ITERATIONS（默认 10）</text>
+
+  <!-- 返回用户 -->
+  <path d="M930,180 V500 H75 V186" stroke="#16a34a" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#arr2Green)"/>
+  <text x="500" y="494" text-anchor="middle" font-size="10.5" fill="#16a34a">经 Channel（CLI / Web Service）送达用户</text>
+
+  <!-- 底部说明 -->
+  <text x="20" y="532" font-size="11" fill="#475569">关键边界：Spring AI 只做协议转换与 @Tool schema 生成，其自动 tool 执行必须禁用 —— tool 调度完全由 ReActLoop + ToolExecutor 控制，否则 tool 会被调两次。</text>
+  <text x="20" y="550" font-size="11" fill="#475569">完整链路：每轮 LLM 响应与 Tool 结果都累积进 Session，配合 llm_calls / tool_invocations 审计表，全程可查可审计。详见 doc/技术方案.md 第 4 章。</text>
+</svg>

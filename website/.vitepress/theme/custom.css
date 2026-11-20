@@ -1,0 +1,15 @@
+:root {
+  /* 品牌色：琥珀（来自 wordmark logo） */
+  --vp-c-brand-1: #b45309;
+  --vp-c-brand-2: #d97706;
+  --vp-c-brand-3: #f59e0b;
+  --vp-c-brand-soft: rgba(245, 158, 11, 0.13);
+  /* 标题用系统字体栈，不引入境外字体 CDN */
+  --vp-font-family-tittle: ui-sans-serif, system-ui, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.VPDoc,
+.VPHome {
+  font-features: 'tnum';
+}

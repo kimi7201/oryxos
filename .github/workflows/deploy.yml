@@ -1,0 +1,42 @@
+# 官网部署（参考 robustmq/mq9 的 deploy 流程）：GitHub Pages
+# 仓库推上 GitHub 后，在 Settings → Pages 选择 Source = GitHub Actions 即生效。
+# 若使用项目页（user.github.io/OryxOS/），build 命令追加 --base=/OryxOS/。
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths: ['website/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Build
+        run: npx vitepress build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

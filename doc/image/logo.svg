@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 170" width="400" height="170">
+  <!--
+    OryxOS Wordmark（纯字母版）
+    等线几何字形，全部以路径描边绘制，不依赖系统字体；
+    首字母 O 右上象限的琥珀色弧为品牌点缀，x 交点处的菱形点呼应内核节点。
+  -->
+  <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <!-- O（大写，深色整环） -->
+    <circle cx="66" cy="78" r="36" stroke="#1f2937"/>
+    <!-- O 的琥珀高光弧：顶部 → 右侧 1/4 弧 -->
+    <path d="M66,42 A36,36 0 0 1 102,78" stroke="#f59e0b"/>
+
+    <!-- r -->
+    <path d="M126,66 V116" stroke="#1f2937"/>
+    <path d="M126,86 C126,70 136,66 148,66" stroke="#1f2937"/>
+
+    <!-- y（带下伸部） -->
+    <path d="M166,66 L179,96" stroke="#1f2937"/>
+    <path d="M194,66 L172,134" stroke="#1f2937"/>
+
+    <!-- x -->
+    <path d="M208,66 L240,116" stroke="#1f2937"/>
+    <path d="M240,66 L208,116" stroke="#1f2937"/>
+
+    <!-- O（大写，第二个，深色） -->
+    <circle cx="286" cy="78" r="34" stroke="#1f2937"/>
+
+    <!-- S -->
+    <path d="M367,56 C364,47 352,42 342,45 C331,48 328,60 336,67 C342,72 350,75 356,79 C366,85 372,92 370,102 C367,113 350,117 340,112 C334,109 331,105 330,100" stroke="#1f2937"/>
+  </g>
+
+  <!-- x 交点的内核节点 -->
+  <rect x="217" y="84" width="14" height="14" rx="3" transform="rotate(45 224 91)" fill="#f59e0b"/>
+</svg>

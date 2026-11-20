@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  oryxos-cli：支撑模块，Picocli 命令行入口，12 个子命令（技术方案 8.6）。
+  init / status / chat / serve / gateway / profile list|create|show|delete /
+  provider list / tool list / session list
+  不需要 Spring 上下文的命令直接走文件操作；需要 LLM 调用的命令启动 Spring。
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.oryxos</groupId>
+    <artifactId>oryxos</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>oryxos-cli</artifactId>
+  <name>OryxOS CLI</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.oryxos</groupId>
+      <artifactId>oryxos-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>info.picocli</groupId>
+      <artifactId>picocli</artifactId>
+    </dependency>
+  </dependencies>
+</project>

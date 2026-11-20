@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: oryxos
+
+  # JDK 21 virtual thread（技术方案 决策三/五）
+  threads:
+    virtual:
+      enabled: true
+
+  # 骨架阶段先排除 JPA/数据源自动配置（无实体类，避免启动失败）。
+  # 只排除顶层自动配置类（内部配置类如 HibernateJpaConfiguration 不可直接 exclude）。
+  # TODO(US-5): 存储实现后移除以下 exclude，启用数据源配置。
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+
+  # 骨架阶段未配置 LLM 密钥：
+  #  - dashscope 各自动配置（chat/agent/speech...）启动时断言 api-key 非空，用环境变量 + 占位值满足它；
+  #  - model.*=none 关闭 Spring AI 各类模型的自动装配。
+  # Provider 真实装配由 ProviderService 显式 name 映射承接（技术方案 3.2），US-1 实施时接管此处。
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:not-configured}
+    openai:
+      api-key: ${OPENAI_API_KEY:not-configured}
+    model:
+      chat: none
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+  # datasource:
+  #   url: jdbc:sqlite:.oryxos/oryxos.db
+  #   driver-class-name: org.sqlite.JDBC
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui

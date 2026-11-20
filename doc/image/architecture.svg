@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 720" width="1020" height="720"
+     font-family="ui-sans-serif,-apple-system,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e40af"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1020" height="720" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="20" y="34" font-size="18" font-weight="700" fill="#0f172a">OryxOS 整体架构</text>
+  <text x="1000" y="32" text-anchor="end" font-size="12" fill="#64748b">Spring Boot 3.x 单体 · JDK 21 · 单二进制部署</text>
+
+  <!-- 进程边界 -->
+  <rect x="16" y="50" width="708" height="536" rx="14" fill="#fbfdff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="30" y="70" font-size="12" fill="#64748b">OryxOS 进程（可执行 JAR · 五大能力加支撑模块）</text>
+
+  <!-- ===== 接入层 ===== -->
+  <rect x="30" y="82" width="680" height="84" rx="10" fill="#eef4ff" stroke="#c3d4f7"/>
+  <text x="42" y="122" font-size="13" font-weight="700" fill="#1e40af">接入层</text>
+  <g>
+    <rect x="132" y="96" width="270" height="56" rx="8" fill="#ffffff" stroke="#8fa9e8"/>
+    <text x="267" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CLI Channel</text>
+    <text x="267" y="136" text-anchor="middle" font-size="11" fill="#475569">oryxos chat · 本地交互与调试</text>
+    <rect x="418" y="96" width="270" height="56" rx="8" fill="#ffffff" stroke="#8fa9e8"/>
+    <text x="553" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Web Service · REST API</text>
+    <text x="553" y="136" text-anchor="middle" font-size="11" fill="#475569">oryxos serve :8080 · virtual thread</text>
+  </g>
+
+  <!-- 接入 → 引擎 -->
+  <path d="M267,166 V192" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <path d="M553,166 V180 H300 V192" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <text x="430" y="176" text-anchor="middle" font-size="10" fill="#64748b">消息汇入同一引擎</text>
+
+  <!-- ===== 引擎层 ===== -->
+  <rect x="30" y="186" width="680" height="84" rx="10" fill="#fff4e8" stroke="#f3cf9f"/>
+  <text x="42" y="226" font-size="13" font-weight="700" fill="#9a3412">引擎层</text>
+  <g>
+    <rect x="132" y="200" width="220" height="56" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="242" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ReActLoop 主循环</text>
+    <text x="242" y="240" text-anchor="middle" font-size="11" fill="#475569">自实现 · 核心约数十行 Java</text>
+    <rect x="368" y="200" width="160" height="56" rx="8" fill="#ffffff" stroke="#f0a35e"/>
+    <text x="448" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">PromptBuilder</text>
+    <text x="448" y="240" text-anchor="middle" font-size="11" fill="#475569">每轮上下文组装</text>
+    <rect x="544" y="200" width="144" height="56" rx="8" fill="#ffffff" stroke="#f0a35e"/>
+    <text x="616" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ToolExecutor</text>
+    <text x="616" y="240" text-anchor="middle" font-size="11" fill="#475569">执行 · 审计落库</text>
+  </g>
+
+  <!-- 引擎 → 能力 -->
+  <path d="M220,256 V298" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <path d="M409,256 V298" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <path d="M598,256 V298" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+
+  <!-- ===== 能力层 ===== -->
+  <rect x="30" y="290" width="680" height="150" rx="10" fill="#eefaf1" stroke="#bbe7c9"/>
+  <text x="42" y="358" font-size="13" font-weight="700" fill="#15803d">能力层</text>
+  <g>
+    <rect x="132" y="304" width="176" height="122" rx="8" fill="#ffffff" stroke="#7ccf97"/>
+    <text x="220" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">能力一 · Provider</text>
+    <text x="144" y="348" font-size="10.5" fill="#334155">ProviderService 统一封装</text>
+    <text x="144" y="366" font-size="10.5" fill="#334155">显式 name → ChatModel 映射</text>
+    <text x="144" y="384" font-size="10.5" fill="#334155">Function Calling 协议转换</text>
+    <text x="144" y="402" font-size="10.5" fill="#334155">token 用量记 llm_calls</text>
+
+    <rect x="321" y="304" width="176" height="122" rx="8" fill="#ffffff" stroke="#7ccf97"/>
+    <text x="409" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">能力三 · Memory</text>
+    <text x="333" y="348" font-size="10.5" fill="#334155">MemoryService 三层门面</text>
+    <text x="333" y="366" font-size="10.5" fill="#334155">会话：Session（SQLite）</text>
+    <text x="333" y="384" font-size="10.5" fill="#334155">长期：MEMORY.md 关键词</text>
+    <text x="333" y="402" font-size="10.5" fill="#334155">save/recall_memory 读写</text>
+
+    <rect x="510" y="304" width="176" height="122" rx="8" fill="#ffffff" stroke="#7ccf97"/>
+    <text x="598" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">能力四 · Tool</text>
+    <text x="522" y="348" font-size="10.5" fill="#334155">ToolRegistry 统一注册</text>
+    <text x="522" y="366" font-size="10.5" fill="#334155">内置：文件 / Shell / HTTP</text>
+    <text x="522" y="384" font-size="10.5" fill="#334155">MCP Client（stdio 优先）</text>
+    <text x="522" y="402" font-size="10.5" fill="#334155">SandboxChecker 白名单</text>
+  </g>
+
+  <!-- 能力 → 基础 -->
+  <path d="M409,440 V468" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+
+  <!-- ===== 基础层 ===== -->
+  <rect x="30" y="460" width="680" height="108" rx="10" fill="#f4f0fb" stroke="#d9cdf0"/>
+  <text x="42" y="512" font-size="13" font-weight="700" fill="#6d28d9">基础层</text>
+  <g>
+    <rect x="132" y="474" width="128" height="80" rx="8" fill="#ffffff" stroke="#b79fe0"/>
+    <text x="196" y="496" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">ContextLoader</text>
+    <text x="196" y="514" text-anchor="middle" font-size="10" fill="#475569">Bootstrap + Skill</text>
+    <text x="196" y="529" text-anchor="middle" font-size="10" fill="#475569">进 system prompt</text>
+
+    <rect x="275" y="474" width="128" height="80" rx="8" fill="#ffffff" stroke="#b79fe0"/>
+    <text x="339" y="496" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Profile 配置</text>
+    <text x="339" y="514" text-anchor="middle" font-size="10" fill="#475569">YAML · 多 Agent 并存</text>
+
+    <rect x="418" y="474" width="128" height="80" rx="8" fill="#ffffff" stroke="#b79fe0"/>
+    <text x="482" y="496" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">存储</text>
+    <text x="482" y="514" text-anchor="middle" font-size="10" fill="#475569">SQLite · sessions/审计</text>
+    <text x="482" y="529" text-anchor="middle" font-size="10" fill="#475569">文件 · .oryxos/</text>
+
+    <rect x="561" y="474" width="127" height="80" rx="8" fill="#ffffff" stroke="#b79fe0"/>
+    <text x="624" y="496" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">ConfigLoader</text>
+    <text x="624" y="514" text-anchor="middle" font-size="10" fill="#475569">密钥 · 环境变量</text>
+    <text x="624" y="529" text-anchor="middle" font-size="10" fill="#475569">${ENV_VAR} 解析</text>
+  </g>
+
+  <!-- ===== 外部（应用边界之外） ===== -->
+  <text x="860" y="70" text-anchor="middle" font-size="12" fill="#64748b">外部（应用边界之外 · 不绑定任何一家）</text>
+  <rect x="740" y="98" width="240" height="64" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="860" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">业务系统 / 终端用户</text>
+  <text x="860" y="140" text-anchor="middle" font-size="10.5" fill="#475569">HTTP 调用 · CLI 交互 · IM（扩展）</text>
+  <path d="M738,130 H716" stroke="#1e40af" stroke-width="1.5" fill="none" marker-end="url(#arrBlue)"/>
+
+  <rect x="740" y="316" width="240" height="56" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="860" y="338" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">LLM API</text>
+  <text x="860" y="356" text-anchor="middle" font-size="10.5" fill="#475569">DeepSeek · 通义 · Kimi · OpenAI …</text>
+  <path d="M692,340 H738" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="740" y="384" width="240" height="56" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="860" y="406" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">外部 MCP Server</text>
+  <text x="860" y="424" text-anchor="middle" font-size="10.5" fill="#475569">github-mcp · 企业自建 ERP / CRM …</text>
+  <path d="M692,412 H738" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <path d="M738,432 H692" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+
+  <text x="20" y="616" font-size="11" fill="#64748b">设计要点：所有能力收敛到一个引擎、一套存储、一个进程；层与层之间通过抽象接口解耦，加新 Channel / Provider / Tool 只在边缘扩展，不动核心引擎。</text>
+  <text x="20" y="636" font-size="11" fill="#64748b">两个对外入口：能力五 Web Service 把内部能力包装成 REST API；CLI Channel 用于本地交互。详见 doc/技术方案.md 第 2 章。</text>
+</svg>

@@ -1,0 +1,33 @@
+target/
+*.class
+*.jar
+!**/gradle/wrapper/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OryxOS 工作区与本地数据
+.oryxos/
+*.db
+*.db-journal
+
+# 本地工具链与 Spec-Kit 工作产物
+.tools/
+
+# 官网构建产物与依赖
+node_modules/
+website/.vitepress/cache/
+website/.vitepress/dist/
+
+# VitePress 构建产物（任意层级，防 cwd 失误误入库）
+.vitepress/cache/
+.vitepress/dist/

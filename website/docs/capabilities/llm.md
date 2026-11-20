@@ -20,7 +20,7 @@ provider: { name: deepseek, model: deepseek-chat }
 
 ## 边界（重要）
 
-Spring AI 在 OryxOS 里**只做协议适配器和 schema 生成器，不做循环引擎**——自动 tool 执行被禁用，Tool 调度完全归 ReAct 循环。详见[技术方案 1.1 决策二](https://github.com/)。
+Spring AI 在 OryxOS 里**只做协议适配器和 schema 生成器，不做循环引擎**——自动 tool 执行被禁用，Tool 调度完全归 ReAct 循环。详见[技术方案 1.1 决策二](https://github.com/kimi7201/oryxos/blob/main/doc/技术方案.md)。
 
 ## 核心阶段做到哪一步
 

@@ -34,4 +34,4 @@
 
 ---
 
-*延伸阅读：仓库内 [业界调研](https://github.com/) · [需求分析](https://github.com/) · [技术方案](https://github.com/)*
+*延伸阅读：仓库内 [业界调研](https://github.com/kimi7201/oryxos/blob/main/doc/业界调研.md) · [需求分析](https://github.com/kimi7201/oryxos/blob/main/doc/需求分析.md) · [技术方案](https://github.com/kimi7201/oryxos/blob/main/doc/技术方案.md)*

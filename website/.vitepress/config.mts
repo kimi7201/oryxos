@@ -8,14 +8,14 @@ export default defineConfig({
   titleTemplate: ':title — OryxOS',
   description:
     'OryxOS 是企业能完全掌控的 Java 原生 Agent OS：私有部署、完全可审计、不锁生态。多 Agent 共享渠道接入、模型路由、记忆、工具与审计底座。',
-  // GitHub Pages 项目页部署时改为 '/OryxOS/'（或 build 时传 --base）
-  base: '/OryxOs/',
+  // GitHub Pages 项目页子路径 = 仓库名（全小写），必须逐字符一致
+  base: '/oryxos/',
   cleanUrls: true,
   appearance: 'force-light',
 
   head: [
     // head 资源不会自动加 base 前缀，需手写完整路径（base 改动时同步这里）
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/OryxOs/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/oryxos/favicon.svg' }],
     ['meta', { name: 'author', content: 'OryxOS' }],
     ['meta', { name: 'keywords', content: 'OryxOS, Agent OS, Java, Spring Boot, Spring AI Alibaba, AI Agent, 私有部署, 可审计, MCP, SKILL.md, 多 Agent 底座' }],
     ['meta', { name: 'robots', content: 'index, follow' }],
@@ -38,7 +38,7 @@ export default defineConfig({
           { text: '指南', link: '/docs/what' },
           { text: '快速开始', link: '/docs/quick-start' },
           { text: '写给 AI Agent', link: '/docs/for-agent' },
-          { text: 'GitHub', link: 'https://github.com/' },
+          { text: 'GitHub', link: 'https://github.com/kimi7201/oryxos' },
         ],
         sidebar: {
           '/docs/': [
@@ -62,7 +62,7 @@ export default defineConfig({
             },
           ],
         },
-        socialLinks: [{ icon: 'github', link: 'https://github.com/' }],
+        socialLinks: [{ icon: 'github', link: 'https://github.com/kimi7201/oryxos' }],
         footer: {
           message: '统一 · 私有 · 易接入 · 可观测',
           copyright: 'OryxOS 开源项目',
@@ -83,7 +83,7 @@ export default defineConfig({
           { text: 'Guide', link: '/en/docs/what' },
           { text: 'Quick Start', link: '/en/docs/quick-start' },
           { text: 'For AI Agents', link: '/en/docs/for-agent' },
-          { text: 'GitHub', link: 'https://github.com/' },
+          { text: 'GitHub', link: 'https://github.com/kimi7201/oryxos' },
         ],
         sidebar: {
           '/en/docs/': [
@@ -107,7 +107,7 @@ export default defineConfig({
             },
           ],
         },
-        socialLinks: [{ icon: 'github', link: 'https://github.com/' }],
+        socialLinks: [{ icon: 'github', link: 'https://github.com/kimi7201/oryxos' }],
         footer: {
           message: 'Unified · Private · Easy to Integrate · Observable',
           copyright: 'OryxOS Open Source Project',

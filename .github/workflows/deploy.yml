@@ -1,6 +1,6 @@
 # 官网部署（参考 robustmq/mq9 的 deploy 流程）：GitHub Pages
 # 仓库推上 GitHub 后，在 Settings → Pages 选择 Source = GitHub Actions 即生效。
-# 若使用项目页（user.github.io/OryxOS/），build 命令追加 --base=/OryxOS/。
+# 项目页 base 已在 config.mts 配为 /oryxos/（= 仓库名），无需命令行参数。
 name: Deploy website
 
 on:

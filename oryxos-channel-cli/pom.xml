@@ -22,5 +22,12 @@
       <groupId>com.oryxos</groupId>
       <artifactId>oryxos-core</artifactId>
     </dependency>
+    <!-- SpotBugs 精准豁免注解（仅编译期） -->
+    <dependency>
+      <groupId>com.github.spotbugs</groupId>
+      <artifactId>spotbugs-annotations</artifactId>
+      <version>4.9.3</version>
+      <scope>provided</scope>
+    </dependency>
   </dependencies>
 </project>

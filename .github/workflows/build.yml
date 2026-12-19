@@ -1,0 +1,22 @@
+# oryxos-init skill 步骤 9：每 PR/main push 跑完整质量链
+# spotless:check(validate) → compile → test → spotbugs/checkstyle/pmd(verify)
+# 不含 dependency-check（见 security.yml）
+name: Build & Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: mvn verify
+        run: mvn -B clean verify

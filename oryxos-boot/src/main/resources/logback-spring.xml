@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OryxOS 日志配置（oryxos-init skill 步骤 3）：
+  - 开发（默认 profile）：彩色 console，pattern 带 MDC traceId
+  - 生产（--spring.profiles.active=prod）：JSON 结构化输出（LogstashEncoder），
+    滚动切分 + 敏感字段脱敏；MDC 字段由 encoder 自动带入
+  - 全项目统一 SLF4J，禁止 System.out（CLI 面向用户的终端输出除外）
+-->
+<configuration>
+
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} %highlight(%-5level) [%thread] [%X{traceId:-}] %cyan(%logger{36}) - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <springProfile name="prod">
+    <appender name="JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
+      <file>.oryxos/logs/oryxos.json</file>
+      <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+        <fileNamePattern>.oryxos/logs/oryxos.%d{yyyy-MM-dd}.%i.json.gz</fileNamePattern>
+        <maxFileSize>50MB</maxFileSize>
+        <totalSizeCap>2GB</totalSizeCap>
+      </rollingPolicy>
+      <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+        <fieldMaskers>
+          <fieldMasker><expression>authorization</expression></fieldMasker>
+          <fieldMasker><expression>api[_-]?key</expression></fieldMasker>
+        </fieldMaskers>
+      </encoder>
+    </appender>
+    <root level="INFO">
+      <appender-ref ref="JSON"/>
+    </root>
+  </springProfile>
+
+  <springProfile name="!prod">
+    <root level="INFO">
+      <appender-ref ref="CONSOLE"/>
+    </root>
+  </springProfile>
+
+</configuration>

@@ -26,6 +26,22 @@
     <dependency><groupId>com.oryxos</groupId><artifactId>oryxos-web</artifactId></dependency>
     <dependency><groupId>com.oryxos</groupId><artifactId>oryxos-channel-cli</artifactId></dependency>
     <dependency><groupId>com.oryxos</groupId><artifactId>oryxos-cli</artifactId></dependency>
+
+    <!-- 结构化日志：prod 环境 JSON encoder（logback-spring.xml 引用） -->
+    <dependency>
+      <groupId>net.logstash.logback</groupId>
+      <artifactId>logstash-logback-encoder</artifactId>
+    </dependency>
+
+    <!-- 监控（skill 步骤 4）：Actuator + Micrometer Prometheus registry -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.micrometer</groupId>
+      <artifactId>micrometer-registry-prometheus</artifactId>
+    </dependency>
   </dependencies>
 
   <build>

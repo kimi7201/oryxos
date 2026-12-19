@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SpotBugs 豁免清单（oryxos-init skill 步骤 8）。
+  只豁免已评审的设计性告警，安全类（OWASP/findsecbugs）一律不豁免。
+-->
+<FindBugsFilter>
+  <!--
+    record 配置类（Profile/Message 等）直接暴露内部 List：
+    骨架阶段豁免；US-1/US-2 实现时用 List.copyOf 紧凑构造器收紧后删除本条。
+  -->
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+</FindBugsFilter>

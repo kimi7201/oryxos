@@ -32,6 +32,19 @@
     <picocli.version>4.7.6</picocli.version>
     <sqlite-jdbc.version>3.46.1.3</sqlite-jdbc.version>
     <springdoc.version>2.8.9</springdoc.version>
+    <!-- 工程地基（oryxos-init skill）-->
+    <logstash-logback-encoder.version>8.0</logstash-logback-encoder.version>
+    <spotless.version>2.44.3</spotless.version>
+    <google-java-format.version>1.24.0</google-java-format.version>
+    <checkstyle.version>10.21.0</checkstyle.version>
+    <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
+    <!-- p3c-pmd 2.1.1 基于 PMD 6.x：插件必须留在 3.21.x 线并钉 PMD 6.55，勿升 PMD 7 -->
+    <maven-pmd-plugin.version>3.21.2</maven-pmd-plugin.version>
+    <pmd.version>6.55.0</pmd.version>
+    <p3c.version>2.1.1</p3c.version>
+    <spotbugs.version>4.9.3.0</spotbugs.version>
+    <findsecbugs.version>1.13.0</findsecbugs.version>
+    <dependency-check.version>12.1.0</dependency-check.version>
   </properties>
 
   <modules>
@@ -88,6 +101,187 @@
         <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         <version>${springdoc.version}</version>
       </dependency>
+      <dependency>
+        <groupId>net.logstash.logback</groupId>
+        <artifactId>logstash-logback-encoder</artifactId>
+        <version>${logstash-logback-encoder.version}</version>
+      </dependency>
     </dependencies>
   </dependencyManagement>
+
+  <!--
+    工程地基插件（oryxos-init skill 步骤 7/8）：
+    格式=Spotless(Google)，规约=阿里P3C(PMD)，兜底=Checkstyle(google_checks)，安全=SpotBugs+FindSecBugs；
+    Dependency-Check 仅 pluginManagement 配置，由 security.yml 定时触发（NVD 境内拉取问题，见 skill 步骤 8）。
+  -->
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>com.diffplug.spotless</groupId>
+          <artifactId>spotless-maven-plugin</artifactId>
+          <version>${spotless.version}</version>
+          <configuration>
+            <java>
+              <googleJavaFormat>
+                <version>${google-java-format.version}</version>
+                <style>GOOGLE</style>
+              </googleJavaFormat>
+              <removeUnusedImports/>
+              <importOrder/>
+            </java>
+          </configuration>
+          <executions>
+            <execution>
+              <id>spotless-check</id>
+              <phase>validate</phase>
+              <goals><goal>check</goal></goals>
+            </execution>
+          </executions>
+        </plugin>
+
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-checkstyle-plugin</artifactId>
+          <version>${maven-checkstyle-plugin.version}</version>
+          <dependencies>
+            <dependency>
+              <groupId>com.puppycrawl.tools</groupId>
+              <artifactId>checkstyle</artifactId>
+              <version>${checkstyle.version}</version>
+            </dependency>
+          </dependencies>
+          <configuration>
+            <configLocation>google_checks.xml</configLocation>
+            <consoleOutput>true</consoleOutput>
+            <violationSeverity>error</violationSeverity>
+            <failOnViolation>true</failOnViolation>
+            <linkXRef>false</linkXRef>
+          </configuration>
+          <executions>
+            <execution>
+              <id>checkstyle-check</id>
+              <phase>verify</phase>
+              <goals><goal>check</goal></goals>
+            </execution>
+          </executions>
+        </plugin>
+
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-pmd-plugin</artifactId>
+          <version>${maven-pmd-plugin.version}</version>
+          <configuration>
+            <!-- 阿里手册全量规则集（p3c-pmd jar 内 resources） -->
+            <rulesets>
+              <ruleset>rulesets/java/ali-comment.xml</ruleset>
+              <ruleset>rulesets/java/ali-concurrent.xml</ruleset>
+              <ruleset>rulesets/java/ali-constant.xml</ruleset>
+              <ruleset>rulesets/java/ali-exception.xml</ruleset>
+              <ruleset>rulesets/java/ali-flowcontrol.xml</ruleset>
+              <ruleset>rulesets/java/ali-naming.xml</ruleset>
+              <ruleset>rulesets/java/ali-oop.xml</ruleset>
+              <ruleset>rulesets/java/ali-orm.xml</ruleset>
+              <ruleset>rulesets/java/ali-other.xml</ruleset>
+              <ruleset>rulesets/java/ali-set.xml</ruleset>
+            </rulesets>
+            <printFailingErrors>true</printFailingErrors>
+            <failOnViolation>true</failOnViolation>
+            <!-- 首闸只阻断 P3C「强制」级（priority 1）；「推荐/参考」出报告，清理后收紧 -->
+            <failurePriority>1</failurePriority>
+          </configuration>
+          <dependencies>
+            <dependency>
+              <groupId>com.alibaba.p3c</groupId>
+              <artifactId>p3c-pmd</artifactId>
+              <version>${p3c.version}</version>
+            </dependency>
+            <!-- p3c 基于 PMD 6.x，显式钉住 PMD 版本 -->
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-core</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+            <dependency>
+              <groupId>net.sourceforge.pmd</groupId>
+              <artifactId>pmd-java</artifactId>
+              <version>${pmd.version}</version>
+            </dependency>
+          </dependencies>
+          <executions>
+            <execution>
+              <id>p3c-check</id>
+              <phase>verify</phase>
+              <goals><goal>check</goal></goals>
+            </execution>
+          </executions>
+        </plugin>
+
+        <plugin>
+          <groupId>com.github.spotbugs</groupId>
+          <artifactId>spotbugs-maven-plugin</artifactId>
+          <version>${spotbugs.version}</version>
+          <configuration>
+            <effort>Max</effort>
+            <threshold>Low</threshold>
+            <includeTests>false</includeTests>
+            <excludeFilterFile>${maven.multiModuleProjectDirectory}/config/spotbugs-excludes.xml</excludeFilterFile>
+          </configuration>
+          <dependencies>
+            <dependency>
+              <groupId>com.h3xstream.findsecbugs</groupId>
+              <artifactId>findsecbugs-plugin</artifactId>
+              <version>${findsecbugs.version}</version>
+            </dependency>
+          </dependencies>
+          <executions>
+            <execution>
+              <id>spotbugs-check</id>
+              <phase>verify</phase>
+              <goals><goal>check</goal></goals>
+            </execution>
+          </executions>
+        </plugin>
+
+        <!-- CI-only（security.yml），勿绑定本地生命周期：NVD 全量库境内拉取会卡死 -->
+        <plugin>
+          <groupId>org.owasp</groupId>
+          <artifactId>dependency-check-maven</artifactId>
+          <version>${dependency-check.version}</version>
+          <configuration>
+            <nvdApiKey>${env.NVD_API_KEY}</nvdApiKey>
+            <failBuildOnCVSS>7</failBuildOnCVSS>
+            <dataDir>${maven.multiModuleProjectDirectory}/.dependency-check-data</dataDir>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <!-- 测试分层（research R6）：单测默认跑；@Tag("integration") 冒烟 CI 排除，本地 -Dsurefire.excludedGroups= 手动跑 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <excludedGroups>integration</excludedGroups>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-pmd-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
 </project>

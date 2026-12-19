@@ -20,6 +20,10 @@ Thumbs.db
 *.db
 *.db-journal
 
+# 工程地基产物（oryxos-init skill）
+logs/
+.dependency-check-data/
+
 # 本地工具链与 Spec-Kit 工作产物
 .tools/
 
@@ -31,3 +35,6 @@ website/.vitepress/dist/
 # VitePress 构建产物（任意层级，防 cwd 失误误入库）
 .vitepress/cache/
 .vitepress/dist/
+
+# SQLite 运行库（第16节起）
+.oryxos/*.db

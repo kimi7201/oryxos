@@ -1,0 +1,30 @@
+#!/bin/sh
+# oryxos-init skill 步骤 9：pre-commit 快检
+#   1) spotless:apply —— 格式自动修（Google 格式，改完自动加入暂存区）
+#   2) spotbugs:check —— 快速安全扫描（可用 ORYX_HOOK_SKIP_SPOTBUGS=1 跳过）
+# 重扫描（checkstyle/pmd/dep-check）归 mvn verify 与 CI，hook 不做。
+# 启用：git config core.hooksPath scripts/git-hooks
+set -e
+
+MVN=""
+if command -v mvn >/dev/null 2>&1; then MVN=mvn
+elif command -v mvn.cmd >/dev/null 2>&1; then MVN=mvn.cmd
+elif [ -x "D:/Programs/dev-tools/apache-maven-3.9.16/bin/mvn.cmd" ]; then
+  MVN="D:/Programs/dev-tools/apache-maven-3.9.16/bin/mvn.cmd"
+fi
+
+if [ -z "$MVN" ]; then
+  echo "[pre-commit] 未找到 Maven，跳过本地检查（请自行安装并加入 PATH，重扫描由 CI 兜底）"
+  exit 0
+fi
+
+echo "[pre-commit] spotless:apply ..."
+"$MVN" -q -B spotless:apply
+git diff --name-only -- '*.java' | grep -v '^$' | xargs -r git add
+
+if [ "$ORYX_HOOK_SKIP_SPOTBUGS" != "1" ]; then
+  echo "[pre-commit] spotbugs:check（跳过可用 ORYX_HOOK_SKIP_SPOTBUGS=1）..."
+  "$MVN" -q -B -DskipTests compile spotbugs:check
+fi
+
+echo "[pre-commit] OK"

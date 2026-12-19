@@ -1,7 +1,7 @@
-# Specification Quality Checklist: 对接 LLM 与 ReAct 循环（Agent 多轮对话）
+# Specification Quality Checklist: Provider——Agent 与大模型之间的统一对接层
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-06
+**Created**: 2026-12-13
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -31,10 +31,9 @@
 
 ## Notes
 
-- 2026-12-06 范围变更：feature 由"仅 Provider（US-1）"改为"Provider + ReAct 循环
-  （US-1+US-2 合并）"，spec 全量重写；原有 3 条 Clarifications 全部保留且仍适用。
-- 范围控制点：支撑切片只收"跑通 Demo 一"最小集（内存版会话、最小 Profile、CLI 能对话、
-  两个演示工具）；Memory/Tool 体系/Web Service/存储各自留给后续 feature（FR-017）。
-- 一处待 plan 核实：FR-016 审计"持久化"与 Assumptions 中"落库通道随存储 feature 就绪"
-  的衔接口径（宪章 VI 要求 day one 落库 vs 存储模块属后续 story）。
+- 校验轮次：1 轮通过。逐条自查记录：
+  - 技术中立性：全文无类名/框架名/API 名；"OpenAI 兼容协议"仅出现在 Assumptions 中作为 plan 层输入假设，未约束实现。
+  - 可测试性：FR-001~012 每条可对应到至少一个 Acceptance Scenario 或 SC；SC-001~006 均为 0/100% 类可判定量。
+  - 边界：不做 fallback/重试/查询界面/流式已写入 Assumptions 与 FR-012；与 constitution 原则三/四/六一致（显式映射 FR-004、审计 day one FR-008/009、凭证 FR-011）。
+  - [NEEDS CLARIFICATION]：0 个——课件《第16节》与《技术方案》§3/§8.2/§9.2 已覆盖全部决策点，合理默认记入 Assumptions。
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`

@@ -16,4 +16,24 @@
 
   <artifactId>oryxos-core</artifactId>
   <name>OryxOS Core</name>
+
+  <!--
+    第16节（US-1）更新：ProfileLoader 需 SnakeYAML 解析 profile YAML、SLF4J 记录校验错误。
+    原"零第三方依赖"注释不再成立，版本均由 Spring Boot 父 POM 管理。
+  -->
+  <dependencies>
+    <dependency>
+      <groupId>org.yaml</groupId>
+      <artifactId>snakeyaml</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
 </project>

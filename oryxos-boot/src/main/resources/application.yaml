@@ -7,24 +7,30 @@ spring:
     virtual:
       enabled: true
 
-  # 骨架阶段先排除 JPA/数据源自动配置（无实体类，避免启动失败）。
-  # 只排除顶层自动配置类（内部配置类如 HibernateJpaConfiguration 不可直接 exclude）。
-  # TODO(US-5): 存储实现后移除以下 exclude，启用数据源配置。
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
-      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
-      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+  # 第16节（US-1）：启用数据源——llm_calls 审计 day one 落库（constitution 原则六，research R5）。
+  # 表结构唯一来源为手工脚本 schema-oryxos.sql（SQLite ALTER TABLE 弱，禁用 ddl-auto 迁移）。
+  datasource:
+    url: jdbc:sqlite:.oryxos/oryxos.db
+    driver-class-name: org.sqlite.JDBC
 
-  # 骨架阶段未配置 LLM 密钥：
-  #  - dashscope 各自动配置（chat/agent/speech...）启动时断言 api-key 非空，用环境变量 + 占位值满足它；
-  #  - model.*=none 关闭 Spring AI 各类模型的自动装配。
-  # Provider 真实装配由 ProviderService 显式 name 映射承接（技术方案 3.2），US-1 实施时接管此处。
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-oryxos.sql
+
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: none
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+
+  # Spring AI 只用一半（constitution 原则四）：保留模型自动装配关闭，
+  # ChatModel 一律由 ProviderService 按 oryxos.providers 显式建表创建（技术方案 3.2，research R1）。
+  # 原 dashscope/openai 占位 api-key 兜底已随本节移除——凭证唯一入口见下方 oryxos.providers。
   ai:
-    dashscope:
-      api-key: ${DASHSCOPE_API_KEY:not-configured}
-    openai:
-      api-key: ${OPENAI_API_KEY:not-configured}
     model:
       chat: none
       embedding: none
@@ -33,12 +39,36 @@ spring:
       audio:
         speech: none
         transcription: none
-  # datasource:
-  #   url: jdbc:sqlite:.oryxos/oryxos.db
-  #   driver-class-name: org.sqlite.JDBC
 
 server:
   port: 8080
+
+# 全局层 Provider 声明（第16节课件第一步；契约 contracts/config-schema.md §1）。
+# 只解决"连不连得上"；模型与温度在 Profile 层声明。api-key 从环境变量解析，缺失即启动点名报错。
+oryxos:
+  providers:
+    - name: deepseek
+      base-url: https://api.deepseek.com
+      api-key: ${DEEPSEEK_API_KEY:}
+    - name: kimi
+      base-url: https://api.moonshot.cn
+      api-key: ${KIMI_API_KEY:}
+
+# 监控（oryxos-init skill 步骤 4）：/actuator/health /info /prometheus /metrics
+# 业务侧 /api/v1/health /info（SystemApiController）与之并存，互不替代
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true   # K8s liveness/readiness
+      show-details: always
+  metrics:
+    tags:
+      application: oryxos
 
 springdoc:
   api-docs:
